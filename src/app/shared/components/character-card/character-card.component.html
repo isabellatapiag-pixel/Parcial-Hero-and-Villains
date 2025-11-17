@@ -1,0 +1,17 @@
+<ion-card button [routerLink]="['/character', character.id]" aria-label="Ver detalle de {{character.name}}">
+  <ion-img [src]="character.image" [alt]="character.name" loading="lazy"></ion-img>
+  <ion-card-header>
+    <ion-card-title>{{ character.name }}</ion-card-title>
+    <ion-card-subtitle>
+      <ion-badge color="primary">{{ character.universe }}</ion-badge>
+      <ion-badge [color]="character.affiliation === 'Hero' ? 'success' : (character.affiliation === 'Villain' ? 'danger' : 'medium')">
+        {{ character.affiliation }}
+      </ion-badge>
+    </ion-card-subtitle>
+  </ion-card-header>
+  <ion-card-content>
+    <ion-chip size="small" outline>INT {{ character.powerStats.intelligence }}</ion-chip>
+    <ion-chip size="small" outline>STR {{ character.powerStats.strength }}</ion-chip>
+    <ion-chip size="small" outline>SPD {{ character.powerStats.speed }}</ion-chip>
+  </ion-card-content>
+</ion-card>

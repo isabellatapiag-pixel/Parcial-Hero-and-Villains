@@ -1,0 +1,44 @@
+[
+  {
+    "id": "batman",
+    "name": "Batman",
+    "aliases": ["Bruce Wayne", "The Dark Knight"],
+    "universe": "DC",
+    "affiliation": "Hero",
+    "powerStats": { "intelligence": 95, "strength": 30, "speed": 30 },
+    "powers": ["Detective skills", "Martial arts"],
+    "weaknesses": ["Human limits"],
+    "firstAppearance": 1939,
+    "rating": 4.7,
+    "image": "assets/img/batman.jpg",
+    "links": { "wiki": "https://en.wikipedia.org/wiki/Batman" }
+  },
+  {
+    "id": "joker",
+    "name": "Joker",
+    "aliases": ["Clown Prince of Crime"],
+    "universe": "DC",
+    "affiliation": "Villain",
+    "powerStats": { "intelligence": 88, "strength": 15, "speed": 20 },
+    "powers": ["Mastermind", "Chemistry"],
+    "weaknesses": ["Obsessive"],
+    "firstAppearance": 1940,
+    "rating": 4.6,
+    "image": "assets/img/joker.jpg",
+    "links": { "wiki": "https://en.wikipedia.org/wiki/Joker_(character)" }
+  },
+  {
+    "id": "spider-man",
+    "name": "Spider-Man",
+    "aliases": ["Peter Parker", "Spidey"],
+    "universe": "Marvel",
+    "affiliation": "Hero",
+    "powerStats": { "intelligence": 85, "strength": 55, "speed": 60 },
+    "powers": ["Spider-sense", "Wall-crawling", "Web-shooting"],
+    "weaknesses": ["Responsibility burden"],
+    "firstAppearance": 1962,
+    "rating": 4.8,
+    "image": "assets/img/spiderman.jpg",
+    "links": { "wiki": "https://en.wikipedia.org/wiki/Spider-Man" }
+  }
+]
