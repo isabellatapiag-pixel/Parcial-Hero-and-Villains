@@ -1,0 +1,7 @@
+{
+  "name": "heroes-villans",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
