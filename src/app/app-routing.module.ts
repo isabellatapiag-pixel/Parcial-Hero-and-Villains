@@ -5,6 +5,11 @@ const routes: Routes = [
   {
     path: '',
     loadChildren: () => import('./tabs/tabs.module').then(m => m.TabsPageModule)
+  },
+  {
+    path: 'character/:id',
+    loadComponent: () =>
+      import('./pages/detail/detail.page').then(m => m.DetailPage)
   }
 ];
 @NgModule({
