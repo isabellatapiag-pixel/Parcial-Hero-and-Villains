@@ -1,13 +1,17 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Character } from '../models/character.model';
-import { map, shareReplay } from 'rxjs/operators';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
+import { map, shareReplay, catchError } from 'rxjs/operators';
 
 @Injectable({ providedIn: 'root' })
 export class CharactersService {
   private readonly url = 'assets/data/characters.json';
   private readonly cache$ = this.http.get<Character[]>(this.url).pipe(
+    catchError(err => {
+      console.error('Error cargando characters.json', err);
+      return of([] as Character[]);
+    }),
     map(list => list.sort((a, b) => a.name.localeCompare(b.name))),
     shareReplay(1)
   );
