@@ -12,19 +12,26 @@
     </ion-searchbar>
   </ion-toolbar>
 
-  <ion-toolbar>
-    <ion-segment (ionChange)="universe$.next(String($event.detail.value ?? ''))">
-      <ion-segment-button value="" checked>Todos</ion-segment-button>
-      <ion-segment-button *ngFor="let u of universes" [value]="u">{{ u }}</ion-segment-button>
-    </ion-segment>
-  </ion-toolbar>
+<ion-toolbar>
+  <ion-segment
+    [value]="universe$.value"
+    (ionChange)="onUniverseChange($event)"
+  >
+    <ion-segment-button value="">Todos</ion-segment-button>
+    <ion-segment-button *ngFor="let u of universes" [value]="u">{{ u }}</ion-segment-button>
+  </ion-segment>
+</ion-toolbar>
 
-  <ion-toolbar>
-    <ion-segment (ionChange)="affiliation$.next(String($event.detail.value ?? ''))">
-      <ion-segment-button value="" checked>Todos</ion-segment-button>
-      <ion-segment-button *ngFor="let a of affiliations" [value]="a">{{ a }}</ion-segment-button>
-    </ion-segment>
-  </ion-toolbar>
+<!-- Filtro por afiliación -->
+<ion-toolbar>
+  <ion-segment
+    [value]="affiliation$.value"
+    (ionChange)="onAffiliationChange($event)"
+  >
+    <ion-segment-button value="">Todos</ion-segment-button>
+    <ion-segment-button *ngFor="let a of affiliations" [value]="a">{{ a }}</ion-segment-button>
+  </ion-segment>
+</ion-toolbar>
 </ion-header>
 
 <ion-content>
