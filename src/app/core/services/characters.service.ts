@@ -26,10 +26,11 @@ export class CharactersService {
     return this.getAll().pipe(map(list => list.find(c => c.id === id)));
   }
 
-  search(params: { q?: string; universe?: string; affiliation?: string }): Observable<Character[]> {
+  search(params: { q?: string; universe?: string; affiliation?: string; minRating?: number }): Observable<Character[]> {
     const q = (params.q ?? '').trim().toLowerCase();
     const uni = (params.universe ?? '').toLowerCase();
     const aff = (params.affiliation ?? '').toLowerCase();
+    const min = params.minRating ?? 0;
 
     return this.getAll().pipe(
       map(list =>
@@ -40,7 +41,8 @@ export class CharactersService {
             (c.aliases ?? []).some(a => a.toLowerCase().includes(q));
           const byU = !uni || c.universe.toLowerCase() === uni;
           const byA = !aff || c.affiliation.toLowerCase() === aff;
-          return byQ && byU && byA;
+          const byR  = c.rating >= min;
+          return byQ && byU && byA && byR;
         })
       )
     );

@@ -32,6 +32,24 @@
     <ion-segment-button *ngFor="let a of affiliations" [value]="a">{{ a }}</ion-segment-button>
   </ion-segment>
 </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-item lines="none">
+      <ion-label>Rating mínimo: {{ minRating.toFixed(1) }}</ion-label>
+      <ion-range
+        [value]="minRating"
+        min="0" max="5" step="0.1" pin="true" snaps="true"
+        (ionChange)="onMinRatingChange($event)">
+      </ion-range>
+    </ion-item>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-segment [value]="sortSelected" (ionChange)="onSortChange($event)">
+      <ion-segment-button value="az"><ion-label>A → Z</ion-label></ion-segment-button>
+      <ion-segment-button value="za"><ion-label>Z → A</ion-label></ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
 </ion-header>
 
 <ion-content>
