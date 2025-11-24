@@ -1,17 +1,24 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
+    <ion-title>Favoritos</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <ng-container *ngIf="(favorites$ | async) as favs">
+    <ng-container *ngIf="favs.length; else empty">
+      <ion-list>
+        <app-character-card *ngFor="let c of favs" [character]="c"></app-character-card>
+      </ion-list>
+    </ng-container>
+  </ng-container>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <ng-template #empty>
+    <ion-item lines="none">
+      <ion-label>
+        <h2>No tienes favoritos</h2>
+        <p>Toca el corazón en el detalle para agregarlos.</p>
+      </ion-label>
+    </ion-item>
+  </ng-template>
 </ion-content>

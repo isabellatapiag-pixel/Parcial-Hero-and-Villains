@@ -4,6 +4,23 @@
       <ion-back-button defaultHref="/tabs/tab1"></ion-back-button>
     </ion-buttons>
     <ion-title>Detalle</ion-title>
+
+    <ng-container *ngIf="character$ | async as c">
+      <ion-buttons slot="end">
+        <ion-button (click)="toggleFavorite(c)">
+          <ion-icon slot="icon-only"
+                    [name]="(isFav$ | async) ? 'heart' : 'heart-outline'">
+          </ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ng-container>
+    <ng-container *ngIf="character$ | async as c">
+      <ion-buttons slot="end">
+        <ion-button (click)="share(c)" aria-label="Compartir">
+          <ion-icon slot="icon-only" name="share-social-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ng-container>
   </ion-toolbar>
 </ion-header>
 
