@@ -1,6 +1,8 @@
 <ion-header>
   <ion-toolbar>
-    <ion-buttons slot="start"><ion-back-button defaultHref="/tabs/tab1"></ion-back-button></ion-buttons>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab1"></ion-back-button>
+    </ion-buttons>
     <ion-title>Detalle</ion-title>
   </ion-toolbar>
 </ion-header>
@@ -16,7 +18,48 @@
       </ion-label>
     </ion-item>
 
-    <ion-item><ion-label>Primera aparición: {{ c.firstAppearance }}</ion-label></ion-item>
+    <ion-item>
+      <ion-label>Primera aparición: {{ c.firstAppearance }}</ion-label>
+    </ion-item>
+
+    <!-- 🔹 NUEVA SECCIÓN DE MÉTRICAS -->
+    <ion-item lines="full">
+      <ion-label>
+        <h2>Métricas</h2>
+
+        <div class="metric">
+          <div class="metric__label">
+            <span>Inteligencia</span>
+            <span class="metric__value">{{ c.powerStats.intelligence }}</span>
+          </div>
+          <div class="meter">
+            <div class="meter__bar meter__bar--intel" [style.width.%]="c.powerStats.intelligence"></div>
+          </div>
+        </div>
+
+        <div class="metric">
+          <div class="metric__label">
+            <span>Fuerza</span>
+            <span class="metric__value">{{ c.powerStats.strength }}</span>
+          </div>
+          <div class="meter">
+            <div class="meter__bar meter__bar--str" [style.width.%]="c.powerStats.strength"></div>
+          </div>
+        </div>
+
+        <div class="metric">
+          <div class="metric__label">
+            <span>Velocidad</span>
+            <span class="metric__value">{{ c.powerStats.speed }}</span>
+          </div>
+          <div class="meter">
+            <div class="meter__bar meter__bar--spd" [style.width.%]="c.powerStats.speed"></div>
+          </div>
+        </div>
+
+      </ion-label>
+    </ion-item>
+    <!-- 🔹 FIN MÉTRICAS -->
 
     <ion-item lines="none">
       <ion-label>
@@ -39,5 +82,7 @@
 </ion-content>
 
 <ng-template #loading>
-  <ion-content><ion-skeleton-text animated style="height: 60vh;"></ion-skeleton-text></ion-content>
+  <ion-content>
+    <ion-skeleton-text animated style="height: 60vh;"></ion-skeleton-text>
+  </ion-content>
 </ng-template>
