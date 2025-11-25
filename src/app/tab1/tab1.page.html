@@ -1,6 +1,11 @@
 <ion-header>
   <ion-toolbar>
     <ion-title>Explorar</ion-title>
+    <ion-buttons slot="end">
+    <ion-button (click)="theme.toggle()">
+      <ion-icon [name]="theme.isDarkMode() ? 'moon' : 'sunny'"></ion-icon>
+    </ion-button>
+  </ion-buttons>
   </ion-toolbar>
 
   <ion-toolbar>

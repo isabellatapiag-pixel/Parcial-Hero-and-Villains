@@ -8,6 +8,7 @@ import { debounceTime, switchMap, takeUntil, catchError, map } from 'rxjs/operat
 import { CharactersService } from '../core/services/characters.service';
 import { Character } from '../core/models/character.model';
 import { CharacterCardComponent } from '../shared/components/character-card/character-card.component';
+import { ThemeService } from 'src/app/core/services/theme.service';
 
 @Component({
   selector: 'app-tab1',
@@ -42,7 +43,7 @@ export class Tab1Page implements OnDestroy {
 
 
 
-  constructor(private svc: CharactersService) {
+  constructor(private svc: CharactersService, public theme: ThemeService) {
     combineLatest([
       this.q$.pipe(debounceTime(300)),
       this.universe$,

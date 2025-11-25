@@ -1,2 +1,70 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+:root {
+  /** === LIGHT MODE === **/
+  --ion-color-primary: #2563eb; /* Azul intenso */
+  --ion-color-primary-rgb: 37, 99, 235;
+  --ion-color-secondary: #64748b; /* Gris azulado */
+  --ion-color-secondary-rgb: 100, 116, 139;
+  --ion-color-tertiary: #16a34a; /* Verde */
+  --ion-color-tertiary-rgb: 22, 163, 74;
+  --ion-color-success: #22c55e;
+  --ion-color-warning: #eab308;
+  --ion-color-danger: #ef4444;
+  --ion-color-dark: #1e293b;
+  --ion-color-medium: #94a3b8;
+  --ion-color-light: #f1f5f9;
+
+  /* Fondo y texto base */
+  --ion-background-color: #ffffff;
+  --ion-text-color: #0f172a;
+
+  /* Tarjetas y toolbars */
+  --ion-card-background: #ffffff;
+  --ion-toolbar-background: #ffffff;
+  --ion-toolbar-text-color: #0f172a;
+  --ion-tab-bar-background: #f8fafc;
+}
+
+/* === DARK MODE === */
+:root.dark {
+  --ion-color-primary: #60a5fa; /* Azul claro */
+  --ion-color-primary-rgb: 96, 165, 250;
+  --ion-color-secondary: #94a3b8;
+  --ion-color-secondary-rgb: 148, 163, 184;
+  --ion-color-tertiary: #4ade80;
+  --ion-color-tertiary-rgb: 74, 222, 128;
+  --ion-color-success: #22c55e;
+  --ion-color-warning: #facc15;
+  --ion-color-danger: #f87171;
+  --ion-color-dark: #0f172a;
+  --ion-color-medium: #475569;
+  --ion-color-light: #1e293b;
+
+  /* Fondos */
+  --ion-background-color: #0f172a;        /* Fondo general */
+  --ion-text-color: #f1f5f9;              /* Texto general */
+  --ion-card-background: #1e293b;         /* Fondo de tarjetas */
+  --ion-toolbar-background: #1e293b;      /* Fondo toolbar */
+  --ion-toolbar-text-color: #f8fafc;      /* Texto toolbar */
+  --ion-tab-bar-background: #1e293b;      /* Fondo de tab bar */
+
+  /* Sombra ligera */
+  --ion-box-shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Ajustes visuales generales */
+ion-toolbar {
+  color: var(--ion-toolbar-text-color);
+  background: var(--ion-toolbar-background);
+}
+
+ion-card {
+  background: var(--ion-card-background);
+  color: var(--ion-text-color);
+}
+
+ion-content {
+  background: var(--ion-background-color);
+  color: var(--ion-text-color);
+}
