@@ -1,4 +1,4 @@
-# Heroes & Villains – Ionic + Angular - Isabella Tapia
+# Heroes & Villains – Ionic + Angular - Isabella Tapia - Juan Benitez
 
 Aplicación móvil para explorar héroes y villanos, ver su ficha detallada y marcarlos como favoritos.  
 Hecha con Ionic 8 y Angular 20.
